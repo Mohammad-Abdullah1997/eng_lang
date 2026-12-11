@@ -10,8 +10,8 @@
   },
   "scripts": {
     "typecheck": "pnpm -r typecheck",
-    "lint": "pnpm -r lint && eslint .claude",
-    "test": "pnpm -r test && node --test \".claude/hooks/*.test.mjs\"",
+    "lint": "pnpm -r lint && eslint .claude tests",
+    "test": "pnpm -r test && node --test \".claude/hooks/*.test.mjs\" \"tests/repo/*.test.mjs\"",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
