@@ -132,7 +132,7 @@ Post-MVP phases (20–30) start with a **spec-extension task**: new FR IDs are w
 - Verify: paste the blocked call and `/hooks` output in the PR.
 - Done when: rules are enforced by Claude Code, not only written.
 
-### P0.3 CI pipeline [ ]
+### P0.3 CI pipeline [x]
 
 - Refs: — · Depends: P0.1
 - Build: GitHub Actions on every PR: frozen install, typecheck, lint, unit tests, secret scan, dependency audit. Branch protection on `main` (PR only, CI required, one approval).
@@ -896,13 +896,14 @@ to PLAN.md only. Do not change code.
 - TypeScript is pinned to 6.0.3, not the latest 7.x: typescript-eslint 8.75.0 supports `>=4.8.4 <6.1.0`. Revisit when typescript-eslint supports TypeScript 7.
 - The owner's global `~/.claude/settings.json` had `CLAUDE_CODE_USE_BEDROCK` set, which overrode the Pro login. It was removed (backup kept as `settings.json.bak`).
 - Branch protection on `main` needs 0 approvals: GitHub does not let an owner approve their own PR. PR + required checks still apply.
+- Repository: github.com/Mohammad-Abdullah1997/eng_lang. Test branches `ci-red-test` and `ci-secret-test` remain on GitHub and can be deleted.
 - Workflow syntax was checked by tests and a YAML parse, not by actionlint (downloading its binary was not allowed in this session). Consider adding actionlint as a pinned CI step later.
 - Hooks are Node scripts run in exec form (`command: "node"` + `args`), because the owner's machine is Windows and shell-form hooks there depend on Git Bash or PowerShell.
 
 ## Progress log
 
-| Date       | Task                        | PR                                   | Notes                                                                                                                                                                                                       |
-| ---------- | --------------------------- | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-12-11 | P0.1 Monorepo workspace     | initial commit (no PR: repo created) | 8 packages, strict TS 6.0.3, ESLint 10, Prettier, node --test placeholders; verify passed on a clean clone                                                                                                  |
-| 2026-12-11 | P0.2 Claude Code guardrails | —                                    | Automated tests 8/8 on Linux and Windows. Owner checked in Claude Code v2.1.341 on Windows: `/hooks` shows PostToolUse (Edit\|Write) and Stop at project level; reading `.env` is blocked by the deny rule. |
-| 2026-12-11 | P0.3 CI pipeline            | —                                    | Workflow written and tested locally (5/5 workflow tests, YAML parses, lint clean). Box stays unticked until a red and a green PR run on GitHub and branch protection is on.                                 |
+| Date       | Task                        | PR                                   | Notes                                                                                                                                                                                                                                                                                                                  |
+| ---------- | --------------------------- | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-11 | P0.1 Monorepo workspace     | initial commit (no PR: repo created) | 8 packages, strict TS 6.0.3, ESLint 10, Prettier, node --test placeholders; verify passed on a clean clone                                                                                                                                                                                                             |
+| 2026-12-11 | P0.2 Claude Code guardrails | —                                    | Automated tests 8/8 on Linux and Windows. Owner checked in Claude Code v2.1.341 on Windows: `/hooks` shows PostToolUse (Edit\|Write) and Stop at project level; reading `.env` is blocked by the deny rule.                                                                                                            |
+| 2026-12-11 | P0.3 CI pipeline            | #1, #2, #3                           | Green: PR #1 passed all 4 checks and was merged. Red: PR #2 (deliberate TS2322) failed `checks` on Ubuntu and Windows. Secret: PR #3 (fake key) failed `secrets`, gitleaks rule generic-api-key. #2 and #3 closed unmerged. Branch protection on `main`: PR required, 4 checks required, 0 approvals, no admin bypass. |
