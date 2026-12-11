@@ -124,7 +124,7 @@ Post-MVP phases (20–30) start with a **spec-extension task**: new FR IDs are w
 - Verify: `pnpm install --frozen-lockfile && pnpm -r typecheck && pnpm -r lint && pnpm -r test`
 - Done when: all four commands pass on a clean clone.
 
-### P0.2 Claude Code guardrails [ ]
+### P0.2 Claude Code guardrails [x]
 
 - Refs: — · Depends: P0.1
 - Build: `CLAUDE.md` (under 200 lines, points to this file and sources of truth), `.claude/settings.json` (deny `.env*` and `secrets/**`; ask before editing `packages/contracts/**` and `packages/db/migrations/**`; PostToolUse formatter; Stop hook running typecheck and lint), `.claude/agents/{spec-reviewer,security-reviewer,api-verifier}.md`, `CLAUDE.local.md` in `.gitignore`.
@@ -894,11 +894,12 @@ to PLAN.md only. Do not change code.
 
 - P0.1 placeholder tests use the built-in `node --test` because the test-runner ADR is P0.4, which depends on P0.1. After P0.4, add a small task to move tests to the chosen runner.
 - TypeScript is pinned to 6.0.3, not the latest 7.x: typescript-eslint 8.75.0 supports `>=4.8.4 <6.1.0`. Revisit when typescript-eslint supports TypeScript 7.
+- The owner's global `~/.claude/settings.json` had `CLAUDE_CODE_USE_BEDROCK` set, which overrode the Pro login. It was removed (backup kept as `settings.json.bak`).
 - Hooks are Node scripts run in exec form (`command: "node"` + `args`), because the owner's machine is Windows and shell-form hooks there depend on Git Bash or PowerShell.
 
 ## Progress log
 
-| Date       | Task                        | PR                                   | Notes                                                                                                                                                                         |
-| ---------- | --------------------------- | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-12-11 | P0.1 Monorepo workspace     | initial commit (no PR: repo created) | 8 packages, strict TS 6.0.3, ESLint 10, Prettier, node --test placeholders; verify passed on a clean clone                                                                    |
-| 2026-12-11 | P0.2 Claude Code guardrails | —                                    | Automated verify passed (hook and settings tests, stop hook exits 2 on a type error). Box stays unticked until the owner confirms the manual check in Claude Code on Windows. |
+| Date       | Task                        | PR                                   | Notes                                                                                                                                                                                                       |
+| ---------- | --------------------------- | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-11 | P0.1 Monorepo workspace     | initial commit (no PR: repo created) | 8 packages, strict TS 6.0.3, ESLint 10, Prettier, node --test placeholders; verify passed on a clean clone                                                                                                  |
+| 2026-12-11 | P0.2 Claude Code guardrails | —                                    | Automated tests 8/8 on Linux and Windows. Owner checked in Claude Code v2.1.341 on Windows: `/hooks` shows PostToolUse (Edit\|Write) and Stop at project level; reading `.env` is blocked by the deny rule. |
