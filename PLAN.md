@@ -140,7 +140,7 @@ Post-MVP phases (20–30) start with a **spec-extension task**: new FR IDs are w
 - Verify: links to one red and one green CI run.
 - Done when: `main` cannot receive unreviewed or failing code.
 
-### P0.4 Tooling ADRs [ ]
+### P0.4 Tooling ADRs [x]
 
 - Refs: — · Depends: P0.1
 - Build: ADRs for test runner, E2E tool, API framework (Fastify), DB host (Supabase), queue (Redis + BullMQ), hosting (managed containers prod, OCI staging), error tracking (Sentry), analytics (PostHog), i18n library. Each ADR: context, decision, alternatives, consequences, docs link.
@@ -897,6 +897,8 @@ to PLAN.md only. Do not change code.
 - The owner's global `~/.claude/settings.json` had `CLAUDE_CODE_USE_BEDROCK` set, which overrode the Pro login. It was removed (backup kept as `settings.json.bak`).
 - Branch protection on `main` needs 0 approvals: GitHub does not let an owner approve their own PR. PR + required checks still apply.
 - Repository: github.com/Mohammad-Abdullah1997/eng_lang. Test branches `ci-red-test` and `ci-secret-test` remain on GitHub and can be deleted.
+- After ADR 0001 is accepted: move the P0.1 placeholder tests from `node --test` to Vitest (one small task before Phase 1 code).
+- P0.5: measure latency from Karachi to Fly.io `bom` and `sin` and to Supabase `ap-south-1` before creating production resources (ADR 0004 and 0006 risks).
 - Workflow syntax was checked by tests and a YAML parse, not by actionlint (downloading its binary was not allowed in this session). Consider adding actionlint as a pinned CI step later.
 - Hooks are Node scripts run in exec form (`command: "node"` + `args`), because the owner's machine is Windows and shell-form hooks there depend on Git Bash or PowerShell.
 
@@ -907,3 +909,4 @@ to PLAN.md only. Do not change code.
 | 2026-12-11 | P0.1 Monorepo workspace     | initial commit (no PR: repo created) | 8 packages, strict TS 6.0.3, ESLint 10, Prettier, node --test placeholders; verify passed on a clean clone                                                                                                                                                                                                             |
 | 2026-12-11 | P0.2 Claude Code guardrails | —                                    | Automated tests 8/8 on Linux and Windows. Owner checked in Claude Code v2.1.341 on Windows: `/hooks` shows PostToolUse (Edit\|Write) and Stop at project level; reading `.env` is blocked by the deny rule.                                                                                                            |
 | 2026-12-11 | P0.3 CI pipeline            | #1, #2, #3                           | Green: PR #1 passed all 4 checks and was merged. Red: PR #2 (deliberate TS2322) failed `checks` on Ubuntu and Windows. Secret: PR #3 (fake key) failed `secrets`, gitleaks rule generic-api-key. #2 and #3 closed unmerged. Branch protection on `main`: PR required, 4 checks required, 0 approvals, no admin bypass. |
+| 2026-12-11 | P0.4 Tooling ADRs           | —                                    | Nine ADRs (0001-0009) in `docs/adr/`, each with versions from npm and official docs read on 2026-12-11. Accepted when the owner merges the PR.                                                                                                                                                                         |
