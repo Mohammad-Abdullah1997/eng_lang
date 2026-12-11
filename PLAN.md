@@ -895,6 +895,8 @@ to PLAN.md only. Do not change code.
 - P0.1 placeholder tests use the built-in `node --test` because the test-runner ADR is P0.4, which depends on P0.1. After P0.4, add a small task to move tests to the chosen runner.
 - TypeScript is pinned to 6.0.3, not the latest 7.x: typescript-eslint 8.75.0 supports `>=4.8.4 <6.1.0`. Revisit when typescript-eslint supports TypeScript 7.
 - The owner's global `~/.claude/settings.json` had `CLAUDE_CODE_USE_BEDROCK` set, which overrode the Pro login. It was removed (backup kept as `settings.json.bak`).
+- Branch protection on `main` needs 0 approvals: GitHub does not let an owner approve their own PR. PR + required checks still apply.
+- Workflow syntax was checked by tests and a YAML parse, not by actionlint (downloading its binary was not allowed in this session). Consider adding actionlint as a pinned CI step later.
 - Hooks are Node scripts run in exec form (`command: "node"` + `args`), because the owner's machine is Windows and shell-form hooks there depend on Git Bash or PowerShell.
 
 ## Progress log
@@ -903,3 +905,4 @@ to PLAN.md only. Do not change code.
 | ---------- | --------------------------- | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 2026-12-11 | P0.1 Monorepo workspace     | initial commit (no PR: repo created) | 8 packages, strict TS 6.0.3, ESLint 10, Prettier, node --test placeholders; verify passed on a clean clone                                                                                                  |
 | 2026-12-11 | P0.2 Claude Code guardrails | —                                    | Automated tests 8/8 on Linux and Windows. Owner checked in Claude Code v2.1.341 on Windows: `/hooks` shows PostToolUse (Edit\|Write) and Stop at project level; reading `.env` is blocked by the deny rule. |
+| 2026-12-11 | P0.3 CI pipeline            | —                                    | Workflow written and tested locally (5/5 workflow tests, YAML parses, lint clean). Box stays unticked until a red and a green PR run on GitHub and branch protection is on.                                 |
